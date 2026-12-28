@@ -50,7 +50,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.jairomatias.eventix.shared.exception.BusinessRuleException;
 import com.jairomatias.eventix.ticket.config.TicketingProperties;
 import com.jairomatias.eventix.ticket.entity.AppleWalletRegistration;
@@ -116,7 +117,7 @@ public class DefaultAppleWalletPassService
             files.put("manifest.json", manifest);
             files.put("signature", signManifest(manifest, signing));
             return zip(files);
-        } catch (IOException | GeneralSecurityException exception) {
+        } catch (IOException | GeneralSecurityException | JacksonException exception) {
             throw new IllegalStateException(
                     "No se pudo generar el pase de Apple Wallet.",
                     exception);

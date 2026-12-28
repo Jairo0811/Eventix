@@ -13,7 +13,7 @@
 [![Estado](https://img.shields.io/badge/Release-v1.4.0-2563EB?style=for-the-badge)](https://github.com/Jairo0811/Eventix/releases/tag/v1.4.0)
 [![Eventix CI](https://github.com/Jairo0811/Eventix/actions/workflows/ci.yml/badge.svg)](https://github.com/Jairo0811/Eventix/actions/workflows/ci.yml)
 [![Java](https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.5-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot_4.0-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)](https://spring.io/projects/spring-security)
 [![SQL Server](https://img.shields.io/badge/SQL_Server_2022-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
@@ -425,7 +425,7 @@ criterios técnicos y comerciales pendientes.
 | Capa | Tecnología |
 |---|---|
 | Backend | Java 21 |
-| Framework | Spring Boot 3.5 |
+| Framework | Spring Boot 4.0.10 (propuesta de migración) |
 | Seguridad | Spring Security |
 | Persistencia | Spring Data JPA / Hibernate |
 | Base de datos | SQL Server 2022 |
@@ -450,7 +450,7 @@ SQL Server 2022 es la base principal y el esquema se administra mediante:
 src/main/resources/db/migration/
 ```
 
-La rama `main` llega actualmente hasta **Flyway V27**.
+El esquema llega hasta **Flyway V36** (sin cambios de migraciones en esta propuesta).
 
 Migraciones recientes relevantes:
 
@@ -460,6 +460,8 @@ Migraciones recientes relevantes:
 | V25 | Elimina campos de cédula de `promotion_members` |
 | V26 | Agrega la categoría `Promoción escolar` |
 | V27 | Agrega estado institucional y `institution_memberships` |
+| V35 | Agrega la bandeja de webhooks de pagos verificados |
+| V36 | Agrega casos de conciliación de pagos |
 
 Las migraciones se aplican incrementalmente; no debe borrarse una base persistente para actualizar Eventix salvo que se trate explícitamente de un entorno descartable.
 

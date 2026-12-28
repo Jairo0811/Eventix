@@ -28,9 +28,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.jairomatias.eventix.shared.exception.BusinessRuleException;
 import com.jairomatias.eventix.ticket.config.TicketingProperties;
 import com.jairomatias.eventix.ticket.entity.DigitalTicket;
@@ -269,7 +269,7 @@ public class DefaultGoogleWalletPassService
                         "Google OAuth no devolvió un access token.");
             }
             return token;
-        } catch (IOException exception) {
+        } catch (IOException | JacksonException exception) {
             throw new IllegalStateException(
                     "No se pudo procesar la respuesta de Google OAuth.",
                     exception);
@@ -298,7 +298,7 @@ public class DefaultGoogleWalletPassService
                     clientEmail,
                     decodePrivateKey(privateKeyValue),
                     tokenUri);
-        } catch (JsonProcessingException exception) {
+        } catch (JacksonException exception) {
             throw new IllegalStateException(
                     "GOOGLE_WALLET_SERVICE_ACCOUNT_JSON no es JSON válido.",
                     exception);
@@ -318,7 +318,7 @@ public class DefaultGoogleWalletPassService
             signature.initSign(privateKey);
             signature.update(signingInput.getBytes(StandardCharsets.US_ASCII));
             return signingInput + "." + base64Url(signature.sign());
-        } catch (GeneralSecurityException | JsonProcessingException exception) {
+        } catch (GeneralSecurityException | JacksonException exception) {
             throw new IllegalStateException(
                     "No se pudo firmar el JWT de Google Wallet.",
                     exception);
